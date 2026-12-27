@@ -343,13 +343,14 @@ document.querySelectorAll('a[data-transition]').forEach(a => {
       const thumbMax = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
       const thumbHQ  = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
+      // Sans maxres, YouTube renvoie une image grise de 120px : on passe alors à hq
       const srcdoc = `
         <style>
           *{padding:0;margin:0;overflow:hidden}
           html,body{height:100%}
           a{display:block;height:100%;width:100%;position:relative;text-decoration:none}
           img{height:100%;width:100%;object-fit:cover}
-          .play{position:absolute;inset:auto auto 50% 50%;transform:translate(-50%,-50%);
+          .play{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
                 width:68px;height:48px;border-radius:12px;background:rgba(0,0,0,.55)}
           .tri{position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);
                width:0;height:0;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
@@ -358,6 +359,7 @@ document.querySelectorAll('a[data-transition]').forEach(a => {
         <a href="${embedAutoplayEsc}" target="_self" rel="noopener">
           <img src="${thumbMax}" alt="${title || 'YouTube'}"
                referrerpolicy="no-referrer"
+               onload="if(this.naturalWidth===120)this.src='${thumbHQ}'"
                onerror="this.onerror=null;this.src='${thumbHQ}'">
           <div class="play"><i class="tri"></i></div>
           <span class="label">Lire</span>
@@ -367,7 +369,7 @@ document.querySelectorAll('a[data-transition]').forEach(a => {
       mediaHtml = `<iframe
         title="${title || 'YouTube'}"
         ${isSafari ? 'loading="eager"' : 'loading="lazy"'}
-        src="${embed}"  <!-- sera remplacé au clic -->
+        src="${embed}"
         srcdoc="${srcdoc.replace(/"/g,'&quot;')}"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowfullscreen
