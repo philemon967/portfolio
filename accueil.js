@@ -11,8 +11,10 @@
   const front  = card.querySelector('.cf-front');
   const layout = card.querySelector('.cf-layout');
   const strip  = card.querySelector('.cf-strip');
+  const textBox = card.querySelector('.cf-text');
   const closeBtn = card.querySelector('.cf-close');
   const calm   = matchMedia('(prefers-reduced-motion: reduce)');
+  const phone  = matchMedia('(max-width: 720px), (pointer: coarse) and (max-height: 500px)');
   const FLIP_MS = 700;                 // même durée que dans accueil.css
 
   /* ---------- Données ---------- */
@@ -196,9 +198,9 @@
 
   const place = (r) => ['left', 'top', 'width', 'height'].forEach(k => { card.style[k] = `${r[k]}px`; });
   function fullRect() {
-    const W = innerWidth, H = innerHeight, phone = W <= 720;
-    const width  = phone ? W - 24 : Math.min(1120, W - 96);
-    const height = phone ? H - 32 : Math.min(700, H - (H < 500 ? 24 : 96));
+    const W = innerWidth, H = innerHeight, narrow = W <= 720;
+    const width  = narrow ? W - 24 : Math.min(1120, W - 96);
+    const height = narrow ? H - 32 : Math.min(700, H - (H < 500 ? 24 : 96));
     return { left: (W - width) / 2, top: (H - height) / 2, width, height };
   }
   function sizeLayout(r) {
@@ -245,11 +247,17 @@
     if (item.film) strip.replaceChildren(filmView(item));
     else {
       strip.replaceChildren(...item.photos.map((path, i) => {
-        const b = document.createElement('button');
+        const b = document.createElement(phone.matches ? 'div' : 'button');
         b.className = 'cf-photo';
-        b.setAttribute('aria-label', `Agrandir la photo ${i + 1}`);
         b.innerHTML = Photos.html(path, `${item.title} — photo ${i + 1}`);
-        b.addEventListener('click', () => viewer.open(item, i));
+        const img = b.firstElementChild;
+        if (img.hasAttribute('width')) b.style.setProperty('--cf-ratio', img.getAttribute('width') / img.getAttribute('height'));
+        else img.addEventListener('load', () => b.style.setProperty('--cf-ratio', img.naturalWidth / img.naturalHeight), { once: true });
+        // Sur téléphone la photo est déjà en grand : pas de plein écran en plus
+        if (!phone.matches) {
+          b.setAttribute('aria-label', `Agrandir la photo ${i + 1}`);
+          b.addEventListener('click', () => viewer.open(item, i));
+        }
         return b;
       }));
       Photos.prefetch(item.photos);
@@ -262,6 +270,7 @@
     page.inert = true;
     const full = fullRect();
     sizeLayout(full);
+    textBox.classList.toggle('is-long', textBox.scrollHeight > textBox.clientHeight + 1);
     Photos.watch(card);
     card.getBoundingClientRect();      // fixe le point de départ de l'animation
     document.body.classList.add('cf-open');
@@ -276,7 +285,8 @@
     closing = true;
     const square = opened;
     viewer.hide();
-    card.classList.remove('is-turned');
+    card.classList.remove('is-held', 'is-turned');
+    card.style.transform = '';
     document.body.classList.remove('cf-open');
     place(square.getBoundingClientRect());
     setTimeout(() => {
@@ -299,6 +309,43 @@
     sizeLayout(full);
     place(full);
   });
+
+  /* ---------- Téléphone : glisser vers le haut ou le bas pour refermer ----------
+     Le carré suit le doigt, puis se retourne pour revenir à sa place */
+  let hold = null;
+  card.addEventListener('pointerdown', (e) => {
+    if (!phone.matches || !e.isPrimary || !opened || closing) return;
+    if (e.target.closest('.cf-text.is-long')) return;
+    hold = { x: e.clientX, y: e.clientY, dy: 0, lastY: e.clientY, lastT: e.timeStamp, speed: 0, moving: false };
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!hold || !e.isPrimary) return;
+    const dx = e.clientX - hold.x;
+    hold.dy = e.clientY - hold.y;
+    if (!hold.moving) {
+      if (Math.abs(hold.dy) < 8) return;
+      if (Math.abs(dx) > Math.abs(hold.dy)) { hold = null; return; }   // geste horizontal
+      hold.moving = true;
+      card.classList.add('is-held');
+    }
+    const dt = e.timeStamp - hold.lastT;
+    if (dt > 0) hold.speed = (e.clientY - hold.lastY) / dt;
+    hold.lastY = e.clientY; hold.lastT = e.timeStamp;
+    const shrink = 1 - Math.min(Math.abs(hold.dy) / innerHeight, 1) * .25;
+    card.style.transform = `translateY(${hold.dy}px) scale(${shrink})`;
+  });
+  function release(e) {
+    if (!hold || !e.isPrimary) return;
+    const { moving, dy, speed } = hold;
+    hold = null;
+    if (!moving) return;
+    card.classList.remove('is-held');
+    const flick = Math.abs(speed) > .4 && Math.sign(speed) === Math.sign(dy);
+    if (e.type === 'pointerup' && (Math.abs(dy) > 90 || (flick && Math.abs(dy) > 24))) closeCard();
+    else card.style.transform = '';
+  }
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
 
   /* ---------- Photo en plein écran ---------- */
   const viewer = (() => {
