@@ -4,7 +4,7 @@
       "id": "23",
       "meta": "(Re)Form\n\n\nShot in Saint-Denis",
       "base": "images/photos/p23/",
-      "images": ["20261227-152802-5.jpg","20261227-152813-6.jpg","20261227-152842-7.jpg"]
+      "images": ["20261227-152842-7.jpg","20261227-152802-5.jpg","20261227-152813-6.jpg"]
     },
     {
       "id": "26",
@@ -21,7 +21,7 @@
     },
     {
       "id": "25",
-      "meta": "La forêt de mes ancêtres\n\n\nShot in Fournols, Auvergne",
+      "meta": "Forêt de mes ancêtres\n\n\nShot in Fournols, Auvergne",
       "base": "images/photos/p25/",
       "images": ["20261227-224251-1.jpg","20261227-224251-2.jpg","20261227-224251-3.jpg"]
     },
@@ -36,7 +36,7 @@
       "id": "02",
       "meta": "Maxime in the woods\n\n\nDA — Maxime Hubert\nShot in Berlin on film",
       "base": "images/photos/p01/",
-      "images": ["001.jpg","002.jpg","003.jpg","004.jpg","005.jpg"],
+      "images": ["004.jpg","001.jpg","002.jpg","003.jpg","005.jpg"],
       "featured": true
     },
     {
@@ -62,12 +62,6 @@
       "meta": "Vanities\n\n\nEthel Klop, Logan Fleuchey & Sara Matarozzi\nAnd the precious help of Juliette Gleizes\nShot in Paris",
       "base": "images/photos/p14/",
       "images": ["001.jpg","002.jpg","003.jpg"]
-    },
-    {
-      "id": "12",
-      "meta": "Rue\n\n\nShot in Paris",
-      "base": "images/photos/p12/",
-      "images": ["002.jpg","001.jpg"]
     },
     {
       "id": "13",
