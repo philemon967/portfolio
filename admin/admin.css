@@ -1,7 +1,7 @@
 :root{
   color-scheme: dark;
   --bg:#0d0d0d; --panel:#191919; --line:#3a3a3a; --text:#f4f4f4; --muted:#a8a8a8;
-  --star:#f2c14e; --danger:#ff8a7a;
+  --accent:#f2c14e; --danger:#ff8a7a;
 }
 *{ box-sizing:border-box; }
 [hidden]{ display:none !important; }
@@ -40,7 +40,7 @@ input[type=text],input[type=password],select,textarea{
 textarea{ min-height:150px; resize:vertical; }
 select{ width:auto; }
 label.check{ display:flex; align-items:center; gap:10px; min-height:44px; }
-label.check input{ width:20px; height:20px; accent-color:var(--star); }
+label.check input{ width:20px; height:20px; accent-color:var(--accent); }
 
 .login{ max-width:640px; }
 .login ol{ padding-left:22px; }
@@ -49,7 +49,7 @@ label.check input{ width:20px; height:20px; accent-color:var(--star); }
 .grid{ display:grid; gap:24px 16px; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); margin:20px 0 0; padding:0; list-style:none; }
 .card{ position:relative; min-width:0; }
 .card.dragging{ opacity:.35; }
-.card.over{ outline:2px solid var(--star); outline-offset:5px; }
+.card.over{ outline:2px solid var(--accent); outline-offset:5px; }
 .open{ display:block; width:100%; padding:0; border:0; background:none; text-align:left; }
 .thumb{ position:relative; display:block; aspect-ratio:2/3; background:var(--panel); overflow:hidden; }
 .photos .thumb{ aspect-ratio:1; }
@@ -58,15 +58,13 @@ label.check input{ width:20px; height:20px; accent-color:var(--star); }
 .thumb .none{ position:absolute; inset:0; display:grid; place-items:center; padding:12px; text-align:center; font-size:.85rem; color:var(--muted); }
 .name{ display:block; margin-top:8px; overflow-wrap:anywhere; }
 .count{ display:block; font-size:.85rem; color:var(--muted); }
-.star{ position:absolute; top:4px; right:4px; width:44px; height:44px; border:0; border-radius:50%; background:rgba(0,0,0,.6); font-size:1.35rem; line-height:1; }
-.star[aria-pressed=true]{ color:var(--star); }
 .tools{ display:flex; gap:4px; margin-top:6px; }
 .tools button{ flex:1; min-width:0; min-height:44px; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:0; }
 .cover-btn{ width:100%; margin-top:4px; min-height:44px; font-size:.9rem; background:none; border:1px solid var(--line); border-radius:4px; }
 .cover-btn[aria-pressed=true]{ background:var(--text); color:#0d0d0d; border-color:var(--text); opacity:1; }
 
 .drop{ margin-top:16px; border:1px dashed var(--line); border-radius:4px; padding:24px 16px; text-align:center; }
-.drop.over{ border-color:var(--star); }
+.drop.over{ border-color:var(--accent); }
 .drop p{ margin:10px auto 0; }
 .remove-zone{ margin-top:48px; }
 
