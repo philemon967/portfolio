@@ -64,12 +64,6 @@
       "images": ["001.jpg","002.jpg","003.jpg"]
     },
     {
-      "id": "07",
-      "meta": "Paris Nuit\n\n\nDA — Typahine Imard\nShot in Paris ",
-      "base": "images/photos/p07/",
-      "images": ["001.jpg","002.jpg"]
-    },
-    {
       "id": "09",
       "meta": "Axel\n\n\nSet — Studio Bleu\nShot in Paris",
       "base": "images/photos/p06/",
