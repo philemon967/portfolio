@@ -67,15 +67,20 @@
   function carousel(box, items) {
     if (!items.length) { box.remove(); return null; }
     const n = items.length;
-    const edge = Math.min(5, (n - 1) / 2);         // carrés visibles de chaque côté
+    const edge = Math.min(2.5, n / 2);             // au-delà, un carré est invisible
     let pos = 0, goal = 0, raf = 0, current = -1;
     let drag = null, moved = false, wheelSum = 0, wheelAt = 0;
 
     const mod = (i) => ((i % n) + n) % n;
+    // Un carré net de chaque côté, le suivant à peine visible, puis plus rien
+    const light = (away) => {
+      const fade = away < 1 ? 1 : 1 - (away - 1) * .82;
+      return Math.max(0, Math.min(1, fade, (edge - away) * 2));
+    };
     const offset = (i) => { const d = mod(i - pos); return d > n / 2 ? d - n : d; };
 
-    box.innerHTML = '<p class="cf-title" aria-live="polite"></p>';
-    const title = box.firstElementChild;
+    box.innerHTML = `<h2 class="cf-kind">${box.dataset.kind}</h2><p class="cf-title" aria-live="polite"></p>`;
+    const title = box.lastElementChild;
 
     const squares = items.map((item, i) => {
       const b = document.createElement('button');
@@ -111,9 +116,9 @@
         const x = side * size * .78 + (d - side) * size * .3;
         b.style.transform = `translate3d(${x}px,0,${-Math.abs(side) * size * .42}px) rotateY(${-side * 62}deg)`;
         b.style.zIndex = 100 - Math.round(away * 10);
-        b.style.opacity = Math.max(0, Math.min(1, edge + .5 - away));
-        b.classList.toggle('is-out', away >= edge + .5);
-        if (away < edge + 2) fill(i);
+        b.style.opacity = light(away);
+        b.classList.toggle('is-out', away >= edge);
+        if (away < edge + 1.5) fill(i);
       });
       const c = mod(Math.round(pos));
       if (c !== current) {

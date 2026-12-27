@@ -4,7 +4,8 @@
 ========================================================= */
 :root{
   color-scheme: dark;
-  --cf-size: max(170px, min(36svh, (100svh - 200px) / 2, 60vw, 460px));   /* côté d'un carré */
+  --cf-size: max(130px, min(27svh, (94svh - 272px) / 2, 50vw, 340px));   /* côté d'un carré */
+  --cf-haut: 38px;                                  /* place de FILM et PHOTO, au-dessus */
   --cf-reflet: .24;                                 /* force du reflet */
   --cf-reflet-hauteur: 30%;                         /* longueur du reflet */
   --cf-texte: #c8c8c8;
@@ -20,10 +21,11 @@ html, body.home{ background: #000; }
   min-height: 100svh;
   display: flex; flex-direction: column;
   overflow: hidden;
-  padding: 24px 0 28px;
+  padding: 52px 0;                                  /* même marge en haut et en bas */
 }
 
-.cf-page main{ flex: 1; display: flex; flex-direction: column; }
+/* Les deux carrousels sont au milieu de la page, entre le haut et le bas */
+.cf-page main{ flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6svh; }
 
 /* Nom à gauche, contact à droite : une seule et même typo */
 .home-name, .home .contact-link{
@@ -39,11 +41,11 @@ html, body.home{ background: #000; }
 
 /* ---------- Carrousel ---------- */
 .cf{
-  flex: 1 0 auto;
-  height: calc(var(--cf-size) + 72px);
+  flex: none;
+  height: calc(var(--cf-haut) + var(--cf-size) + 44px);
   position: relative;
   perspective: 1000px;
-  perspective-origin: 50% calc(var(--cf-size) / 2);
+  perspective-origin: 50% calc(var(--cf-haut) + var(--cf-size) / 2);
   touch-action: pan-y;
   user-select: none; -webkit-user-select: none;
   cursor: grab;
@@ -51,7 +53,7 @@ html, body.home{ background: #000; }
 .cf.is-dragging{ cursor: grabbing; }
 
 .cf-item{
-  position: absolute; left: 50%; top: 18px;
+  position: absolute; left: 50%; top: var(--cf-haut);
   width: var(--cf-size); height: var(--cf-size);
   margin-left: calc(var(--cf-size) / -2);
   will-change: transform;
@@ -83,9 +85,19 @@ html, body.home{ background: #000; }
   mask-image: linear-gradient(to top, rgba(0,0,0,var(--cf-reflet)), transparent var(--cf-reflet-hauteur));
 }
 
+/* FILM et PHOTO, au-dessus des carrousels */
+.cf-kind{
+  position: absolute; left: 0; right: 0; top: 0;
+  margin: 0; text-align: center;
+  font: 600 13px/20px var(--ui-font);
+  letter-spacing: .16em; text-indent: .16em;
+  color: var(--cf-texte-doux);
+  pointer-events: none;
+}
+
 /* Titre sous le carré */
 .cf-title{
-  position: absolute; left: 0; right: 0; top: calc(var(--cf-size) + 34px);
+  position: absolute; left: 0; right: 0; top: calc(var(--cf-haut) + var(--cf-size) + 16px);
   z-index: 200;
   margin: 0; padding: 0 16px;
   text-align: center; font-size: 20px; line-height: 1.4;
@@ -176,20 +188,17 @@ html, body.home{ background: #000; }
 .cf-grip{ display: none; }
 
 @media (max-width: 720px){
-  :root{ --cf-size: clamp(110px, min(64vw, (100svh - 196px) / 2), 420px); }
+  :root{ --cf-size: clamp(100px, min(41vw, (94svh - 266px) / 2), 340px); }
   html, body.home{ height: 100svh; overflow: hidden; overscroll-behavior: none; }
-  .cf-page{ height: 100svh; min-height: 0; padding: 12px 0 56px; }
-  .cf{ height: calc(var(--cf-size) + 64px); perspective: 700px; touch-action: none; }
-  .cf-item{ top: 8px; }
-  .cf-title{ top: calc(var(--cf-size) + 22px); }
+  .cf-page{ height: 100svh; min-height: 0; padding: 48px 0; }
+  .cf{ perspective: 700px; touch-action: none; }
 
   .cf-text{ display: block; padding: 14px 20px calc(20px + env(safe-area-inset-bottom)); text-align: center; }
 }
 
-/* Écran très bas (téléphone couché) : la hauteur va d'abord à la photo */
+/* Écran très bas (téléphone couché) : texte réduit, pour laisser la hauteur à la photo */
 @media (max-height: 500px) and (min-width: 721px){
-  .cf-strip{ top: 26px; }
-  .cf-text{ padding: 8px 24px 10px; }
+  .cf-text{ padding: 8px 24px 10px; max-height: 60px; }
   .cf-text h2{ font-size: 18px; }
   .cf-text p{ font-size: 13px; }
 }
