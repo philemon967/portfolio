@@ -116,7 +116,7 @@ html, body.home{ background: #000; }
   position: fixed; z-index: 510;
   display: none;
   perspective: 1800px;
-  transition: left .7s var(--cf-ease), top .7s var(--cf-ease), width .7s var(--cf-ease), height .7s var(--cf-ease);
+  transition: left .7s var(--cf-ease), top .7s var(--cf-ease), width .7s var(--cf-ease), height .7s var(--cf-ease), transform .7s var(--cf-ease);
 }
 .cf-turn{ position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s var(--cf-ease); }
 .cf-front, .cf-back{
@@ -161,15 +161,57 @@ html, body.home{ background: #000; }
 
 .home .lightbox .lb-btn{ color: var(--accent); }
 
+/* ---------- Téléphone ----------
+   Tout tient sur un écran : seuls les gestes horizontaux font défiler.
+   Un projet ouvert se referme en le glissant vers le haut ou le bas. */
+.cf-grip{ display: none; }
+
 @media (max-width: 720px){
-  .cf{ perspective: 700px; }
-  .cf-bar{ gap: 4px; }
+  :root{ --cf-size: clamp(110px, min(62vw, (100svh - 236px) / 2), 420px); }
+  html, body.home{ height: 100svh; overflow: hidden; overscroll-behavior: none; }
+  .cf-page{ height: 100svh; min-height: 0; padding: 12px 0 56px; }
+  .cf{ height: calc(var(--cf-size) + 84px); perspective: 700px; touch-action: none; }
+  .cf-item{ top: 8px; }
+  .cf-bar{ gap: 4px; top: calc(var(--cf-size) + 20px); }
+
   .cf-layout{ grid-template-columns: none; grid-template-rows: minmax(0, 1fr) auto; }
-  .cf-strip{ padding: 56px 0 0 12px; }
-  .cf-photo{ width: 86%; display: grid; align-items: center; }
-  .cf-photo img{ width: 100%; height: auto; max-height: 100%; object-fit: contain; background: none; }
-  .cf-film{ margin-right: 12px; }
-  .cf-text{ padding: 18px 16px 22px; max-height: 220px; }
+  .cf-strip{
+    container-type: size;                          /* les photos se calent sur ce cadre */
+    margin-top: 28px; padding: 0 12px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .cf-strip::-webkit-scrollbar{ display: none; }
+  .cf-photo{ display: grid; align-content: center; }
+  .cf-photo:first-child{ margin-left: auto; }
+  .cf-photo:last-child{ margin-right: auto; }
+  /* Photo toujours entière : jamais plus haute ni plus large que le cadre */
+  .cf-photo img{
+    width: min(88cqw, 100cqh * var(--cf-ratio));
+    height: auto; max-height: none;
+    background: none;
+  }
+  .cf-film{ margin: 0; }
+  .cf-film iframe{ height: auto; aspect-ratio: 16 / 9; margin: auto 0; }
+  .cf-text{ padding: 18px 16px 22px; max-height: 34svh; }
   .cf-text h2{ margin-bottom: 8px; }
-  .cf-close{ top: 4px; right: 4px; }
+}
+
+@media (max-width: 720px), (pointer: coarse) and (max-height: 500px){
+  .cf-card{ touch-action: pan-x; }
+  .cf-veil{ touch-action: none; }
+  .cf-strip{ overflow-y: hidden; touch-action: pan-x; overscroll-behavior: contain; }
+  .cf-text{ touch-action: none; }
+  .cf-text.is-long{ touch-action: pan-y; }         /* longue description : elle défile */
+  .home .cf-photo{ cursor: default; }
+  .cf-card.is-held{ transition: none; }
+
+  /* Repère discret du geste, à la place de la croix */
+  .cf-grip{
+    display: block; position: absolute; left: 50%; top: 12px;
+    width: 36px; height: 4px; margin-left: -18px;
+    border-radius: 2px; background: #555;
+  }
+  /* La croix reste seulement pour les lecteurs d'écran */
+  .cf-close{ width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
