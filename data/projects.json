@@ -1,6 +1,13 @@
 {
   "projects": [
     {
+      "id": "22",
+      "meta": "CHEVAL DE 3\n\n\nSÉRIE PERSONNEL",
+      "base": "images/photos/p22/",
+      "images": ["20261227-151832-1.jpg","20261227-151856-2.jpg","20261227-152159-3.jpg","20261227-152238-4.jpg"],
+      "featured": true
+    },
+    {
       "id": "01",
       "meta": "Maely\n\n\nSunberg Records\nSet — FGO Barbara\nShot in Paris",
       "base": "images/photos/p03/",
@@ -10,7 +17,8 @@
       "id": "02",
       "meta": "Maxime in the woods\n\n\nDA — Maxime Hubert\nShot in Berlin on film",
       "base": "images/photos/p01/",
-      "images": ["001.jpg","002.jpg","003.jpg","004.jpg","005.jpg"]
+      "images": ["001.jpg","002.jpg","003.jpg","004.jpg","005.jpg"],
+      "featured": true
     },
     {
       "id": "03",
