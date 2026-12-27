@@ -4,6 +4,7 @@
       "id": "01",
       "title": "JAWHAR - جوهر",
       "videoId": "https://www.youtube.com/watch?v=vCb_sSNzUKg",
+      "cover": "images/films/jawhar.jpg",
       "credits": "Performance by Anthony Nakhlé\nDirector"
     },
     {
@@ -15,14 +16,16 @@
     {
       "id": "03",
       "title": "Look up, slow down",
-      "videoId": "https://www.youtube.com/watch?v=3p8jnw1UCCE" ,
+      "videoId": "https://www.youtube.com/watch?v=3p8jnw1UCCE",
+      "cover": "images/films/look-up-slow-down.jpg" ,
       "noEmbed": true,
       "credits": "Instalation by Greta Ciubuc-Szabó\nDirector"
     },
     {
       "id": "04",
       "title": "G.E.N.R.E. - Maely Sunberg",
-      "videoId": "https://www.youtube.com/watch?v=UQBAUi-kd4s&list=RDUQBAUi-kd4s&start_radio=1" ,
+      "videoId": "https://www.youtube.com/watch?v=UQBAUi-kd4s&list=RDUQBAUi-kd4s&start_radio=1",
+      "cover": "images/films/genre-maely-sunberg.jpg" ,
       "noEmbed": true,
       "credits": "Visualizer\nDirector"
     }
