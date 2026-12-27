@@ -1,16 +1,16 @@
 {
   "projects": [
     {
+      "id": "23",
+      "meta": "(Re)Form\n\n\nShot in Saint-Denis",
+      "base": "images/photos/p23/",
+      "images": ["20261227-152802-5.jpg","20261227-152813-6.jpg","20261227-152842-7.jpg"]
+    },
+    {
       "id": "26",
       "meta": "Press Kit for Zandoly\n\n\nShot in Berlin",
       "base": "images/photos/p26/",
       "images": ["20261227-224558-7.jpg","20261227-224558-8.jpg","20261227-224559-9.jpg","20261227-224559-10.jpg","20261227-224625-11.jpg"]
-    },
-    {
-      "id": "25",
-      "meta": "FORÊT DE MES ANCÊTRES\n\n\nShot in Fournols, Auvergne",
-      "base": "images/photos/p25/",
-      "images": ["20261227-224251-1.jpg","20261227-224251-2.jpg","20261227-224251-3.jpg"]
     },
     {
       "id": "24",
@@ -20,14 +20,14 @@
       "featured": true
     },
     {
-      "id": "23",
-      "meta": "(Re)Form\n\n\nShot in Saint-Denis",
-      "base": "images/photos/p23/",
-      "images": ["20261227-152802-5.jpg","20261227-152813-6.jpg","20261227-152842-7.jpg"]
+      "id": "25",
+      "meta": "La forêt de mes ancêtres\n\n\nShot in Fournols, Auvergne",
+      "base": "images/photos/p25/",
+      "images": ["20261227-224251-1.jpg","20261227-224251-2.jpg","20261227-224251-3.jpg"]
     },
     {
       "id": "22",
-      "meta": "CHEVAL DE 3\n\n\nSÉRIE PERSONNEL",
+      "meta": "Cheval de 3\n\n\nSérie personnel",
       "base": "images/photos/p22/",
       "images": ["20261227-151832-1.jpg","20261227-151856-2.jpg","20261227-152159-3.jpg","20261227-152238-4.jpg"],
       "featured": true
@@ -40,12 +40,6 @@
       "featured": true
     },
     {
-      "id": "03",
-      "meta": "Stadt\n\n\nShot in Berlin",
-      "base": "images/photos/p02/",
-      "images": ["001.jpg","002.jpg","003.jpg"]
-    },
-    {
       "id": "04",
       "meta": "Nuage\n\n\nShot in Le Lavandou",
       "base": "images/photos/p11/",
@@ -55,55 +49,37 @@
       "id": "05",
       "meta": "Montréal\n\n\nModels — Mathilde Duccini, Ethel Klop & Tyssian\n\nShot in Montréal on film ",
       "base": "images/photos/p15/",
-      "images": ["001.jpg","002.jpg","003.jpg","004.jpg"]
+      "images": ["004.jpg","002.jpg","003.jpg"]
+    },
+    {
+      "id": "09",
+      "meta": "Axel\n\n\nShot in Paris",
+      "base": "images/photos/p06/",
+      "images": ["001.jpg"]
+    },
+    {
+      "id": "14",
+      "meta": "Vanities\n\n\nEthel Klop, Logan Fleuchey & Sara Matarozzi\nAnd the precious help of Juliette Gleizes\nShot in Paris",
+      "base": "images/photos/p14/",
+      "images": ["001.jpg","002.jpg","003.jpg"]
+    },
+    {
+      "id": "12",
+      "meta": "Rue\n\n\nShot in Paris",
+      "base": "images/photos/p12/",
+      "images": ["002.jpg","001.jpg"]
+    },
+    {
+      "id": "13",
+      "meta": "Anthony\n\n\nDA — Anthony Nakhlé, Jonathan Apelbaum & Philémon\nLight assistant — Ambroisie Bonnard\nSet — Studio Apelbaum\nShot in Berlin ",
+      "base": "images/photos/p13/",
+      "images": ["002.jpg","003.jpg","001.jpg"]
     },
     {
       "id": "06",
       "meta": "Aris & Jenna\n\n\nDA — Aris Pedrioli, Jenna\nLight assistant — Ambroisie Bonnard\nSet — Studio Apelbaum\nShot in Berlin on film",
       "base": "images/photos/p05/",
       "images": ["001.jpg","002.jpg","003.jpg"]
-    },
-    {
-      "id": "09",
-      "meta": "Axel\n\n\nSet — Studio Bleu\nShot in Paris",
-      "base": "images/photos/p06/",
-      "images": ["001.jpg"]
-    },
-    {
-      "id": "12",
-      "meta": "Rue\n\n\nDA — Mathilde Duccini\nShot in Paris",
-      "base": "images/photos/p12/",
-      "images": ["001.jpg","002.jpg"]
-    },
-    {
-      "id": "13",
-      "meta": "Anthony\n\n\nDA — Anthony Nakhlé, Jonathan Apelbaum & Philémon\nLight assistant — Ambroisie Bonnard\nSet — Studio Apelbaum\nShot in Berlin ",
-      "base": "images/photos/p13/",
-      "images": ["001.jpg","002.jpg","003.jpg"]
-    },
-    {
-      "id": "14",
-      "meta": "Vanities\n\n\nDA — Sara Matarozzi & Philémon\nModel — Ethel Klop, Logan Fleuchey & Sara Matarozzi\nSet assistant — Juliette Gleizes\nShot in Paris",
-      "base": "images/photos/p14/",
-      "images": ["001.jpg","002.jpg","003.jpg"]
-    },
-    {
-      "id": "15",
-      "meta": "Press kit for Aurian\n\n\nDA — Nairuakelen\nShot in Paris",
-      "base": "images/photos/p09/",
-      "images": ["20261227-224350-5.jpg","002.jpg","20261227-224349-4.jpg","20261227-224350-6.jpg"]
-    },
-    {
-      "id": "16",
-      "meta": "Balance\n\n\nShot in Majorque",
-      "base": "images/photos/p16/",
-      "images": ["001.jpg","002.jpg","003.jpg","004.jpg"]
-    },
-    {
-      "id": "18",
-      "meta": "Le Festivaux\n\n\nDA — Philémon",
-      "base": "images/photos/p18/",
-      "images": ["001.jpg","002.jpg"]
     }
   ]
 }
