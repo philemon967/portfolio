@@ -4,7 +4,7 @@
 ========================================================= */
 :root{
   color-scheme: dark;
-  --cf-size: max(130px, min(27svh, (94svh - 272px) / 2, 50vw, 340px));   /* côté d'un carré */
+  --cf-size: max(130px, min(27svh, (94svh - 256px) / 2, 50vw, 340px));   /* côté d'un carré */
   --cf-haut: 38px;                                  /* place de FILM et PHOTO, au-dessus */
   --cf-reflet: .24;                                 /* force du reflet */
   --cf-reflet-hauteur: 30%;                         /* longueur du reflet */
@@ -42,7 +42,7 @@ html, body.home{ background: #000; }
 /* ---------- Carrousel ---------- */
 .cf{
   flex: none;
-  height: calc(var(--cf-haut) + var(--cf-size) + 44px);
+  height: calc(var(--cf-haut) + var(--cf-size) + 36px);
   position: relative;
   perspective: 1000px;
   perspective-origin: 50% calc(var(--cf-haut) + var(--cf-size) / 2);
@@ -100,7 +100,7 @@ html, body.home{ background: #000; }
   position: absolute; left: 0; right: 0; top: calc(var(--cf-haut) + var(--cf-size) + 16px);
   z-index: 200;
   margin: 0; padding: 0 16px;
-  text-align: center; font-size: 20px; line-height: 1.4;
+  text-align: center; font-size: 13px; line-height: 20px;   /* même taille que FILM et PHOTO */
   pointer-events: none;
 }
 
@@ -188,9 +188,15 @@ html, body.home{ background: #000; }
 .cf-grip{ display: none; }
 
 @media (max-width: 720px){
-  :root{ --cf-size: clamp(100px, min(41vw, (94svh - 266px) / 2), 340px); }
+  :root{ --cf-size: clamp(100px, min(41vw, (100svh - 220px) / 2), 340px); }
   html, body.home{ height: 100svh; overflow: hidden; overscroll-behavior: none; }
-  .cf-page{ height: 100svh; min-height: 0; padding: 48px 0; }
+  /* Films tout en haut, photos au milieu de la place restante */
+  .cf-page{ height: 100svh; min-height: 0; padding: max(20px, env(safe-area-inset-top)) 0 calc(34px + env(safe-area-inset-bottom)); }
+  .cf-page main{ gap: 0; justify-content: flex-start; }
+  #photos{ margin: auto 0; }
+  .home-name, .home .contact-link{ bottom: max(10px, env(safe-area-inset-bottom)); }
+  .home-name{ left: 16px; }
+  .home .contact-link{ right: 16px; }
   .cf{ perspective: 700px; touch-action: none; }
 
   .cf-text{ display: block; padding: 14px 20px calc(20px + env(safe-area-inset-bottom)); text-align: center; }
