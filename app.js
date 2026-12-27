@@ -11,38 +11,6 @@
 
 
 /* =========================================================
-   CALQUE DE FOND (utilise data-bg-* si aucun fond n'est déjà en CSS)
-========================================================= */
-(() => {
-  const bgEl = document.querySelector('.bg');
-  const body = document.body;
-
-  function updateBackground() {
-    if (!bgEl || !body) return;
-
-    // Si le CSS a déjà posé un background, on ne touche pas
-    const computedBg = getComputedStyle(bgEl).backgroundImage;
-    if (computedBg && computedBg !== 'none') return;
-
-    const isMobile = window.matchMedia('(max-width: 720px)').matches;
-    const bgDesktop = body.getAttribute('data-bg-desktop');
-    const bgMobile  = body.getAttribute('data-bg-mobile');
-    const fallback  = body.getAttribute('data-bg');
-    const url = (isMobile ? (bgMobile || bgDesktop) : (bgDesktop || bgMobile)) || fallback;
-    if (!url) return;
-
-    bgEl.style.backgroundImage    = `url("${url}")`;
-    bgEl.style.backgroundPosition = 'top center';
-    bgEl.style.backgroundSize     = 'cover';
-    bgEl.style.backgroundRepeat   = 'no-repeat';
-  }
-
-  updateBackground();
-  let t;
-  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(updateBackground, 250); });
-})();
-
-/* =========================================================
    ANNÉE DANS LE FOOTER (si #year existe)
 ========================================================= */
 (() => {
@@ -107,12 +75,14 @@ document.querySelectorAll('a[data-transition]').forEach(a => {
   if (titleEl) titleEl.textContent = p.title || `Projet ${p.id}`;
   if (metaEl)  metaEl.textContent  = p.meta  || '';
 
-  // Galerie verticale
+  // Galerie verticale (aperçu flou, puis qualité selon le réseau : voir photos.js)
+  await Photos.ready;
   gallery.innerHTML = (p.images || []).map((name, i) => `
     <figure class="project-photo">
-      <img src="${p.base}${name}" alt="${(p.title || 'Projet') + ' — photo ' + (i+1)}">
+      ${Photos.html(p.base + name, (p.title || 'Projet') + ' — photo ' + (i+1))}
     </figure>
   `).join('');
+  Photos.watch(gallery);
 
   // Prev / Next (bouclés)
   const prevId = list[(idx - 1 + list.length) % list.length].id;
@@ -151,7 +121,7 @@ document.querySelectorAll('a[data-transition]').forEach(a => {
     document.body.style.overflow = on ? 'hidden' : '';
   };
   const refreshImgs = () => { imgs = Array.from(gallery.querySelectorAll('img')); };
-  const preload = (n) => { if (n>=0 && n<imgs.length){ const im = new Image(); im.src = imgs[n].src; } };
+  const preload = (n) => { if (n>=0 && n<imgs.length) Photos.preload(imgs[n].dataset.photo); };
 
   const show = (i) => {
     // Dépassement à gauche → projet précédent en lightbox, image = dernière
@@ -174,7 +144,7 @@ document.querySelectorAll('a[data-transition]').forEach(a => {
     }
 
     const el = imgs[i];
-    media.src = el.src;
+    Photos.show(media, el.dataset.photo);
     media.alt = el.alt || '';
     preload(i+1); preload(i-1);
   };
@@ -265,17 +235,17 @@ document.querySelectorAll('a[data-transition]').forEach(a => {
   const list = (data && data.projects) || [];
   if (!list.length) return;
 
+  await Photos.ready;
   grid.innerHTML = list.map(p => {
     const label = (p.title || `Projet ${p.id}`);
     return `
       <a class="pw-card" href="photo-projects.html?id=${p.id}"
          aria-label="${label}">
-        <img src="${p.base}cover.jpg"
-             alt="${label} — visuel de couverture"
-             loading="lazy">
+        ${Photos.html(`${p.base}cover.jpg`, `${label} — visuel de couverture`)}
       </a>
     `;
   }).join('');
+  Photos.watch(grid);
 })();
 
 
@@ -324,6 +294,7 @@ document.querySelectorAll('a[data-transition]').forEach(a => {
   const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
 
   const films = data.films || [];
+  await Photos.ready;
   list.innerHTML = films.map(f => {
     const title = escapeHTML(f.title || '');
     const creditsText = f.credits || '';
@@ -389,8 +360,7 @@ document.querySelectorAll('a[data-transition]').forEach(a => {
         </a>
       `;
     } else if (f.poster) {
-      const poster = escapeHTML(f.poster);
-      mediaHtml = `<img src="${poster}" alt="${title || 'Poster'}" loading="lazy" decoding="async">`;
+      mediaHtml = Photos.html(f.poster, f.title || 'Poster');
     } else {
       return ''; // rien à afficher
     }
@@ -405,6 +375,7 @@ document.querySelectorAll('a[data-transition]').forEach(a => {
       </article>
     `;
   }).join('');
+  Photos.watch(list);
 })();
 
 

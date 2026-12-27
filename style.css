@@ -107,14 +107,14 @@ body {
   inset: 0;
   z-index: 0;              /* ✅ était -1 : on remonte au plan “0” */
   pointer-events: none;    /* ✅ ne bloque aucun clic/scroll */
-  background-image: url('images/textures/home-landscape.jpg');
+  background-image: url('images/web/textures/home-landscape.jpg-480.webp');
   background-position: top center;
   background-size: cover;
   background-repeat: no-repeat;
   filter: saturate(105%) contrast(105%);
 }
 @media (max-width: 720px){
-  .bg{ background-image: url('images/textures/home-portrait.jpg'); }
+  .bg{ background-image: url('images/web/textures/home-portrait.jpg-480.webp'); }
 }
 
 

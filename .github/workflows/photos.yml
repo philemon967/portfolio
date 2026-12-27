@@ -1,0 +1,59 @@
+# À chaque ajout ou remplacement de photo, crée les versions légères
+# (images/web/ et data/photos.json) et les enregistre dans le dépôt.
+name: Versions légères des photos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "images/**"
+      - "!images/web/**"
+      - "outils/optimiser_photos.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: photos
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install Pillow==12.0.0
+      - run: python3 outils/optimiser_photos.py
+
+      - name: Enregistrer les nouvelles versions
+        id: save
+        run: |
+          git add -A images/web data/photos.json
+          if git diff --cached --quiet; then
+            echo "Rien de nouveau."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Versions légères des photos"
+          for essai in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "saved=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git pull --rebase origin main
+          done
+          exit 1
+
+      # Un commit fait par une action ne republie pas toujours le site tout seul.
+      - name: Republier le site
+        if: steps.save.outputs.saved == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Publication automatique."
