@@ -206,18 +206,6 @@ document.querySelectorAll('a[data-transition]').forEach(a => {
   }
 })();
 
-/* =========================================================
-   PETIT GARDE-FOU (triangles accueil visibles si présents)
-========================================================= */
-(() => {
-  const triWrap = document.querySelector('.tri-wrap');
-  if (triWrap) {
-    triWrap.style.opacity = '1';
-    triWrap.style.visibility = 'visible';
-  }
-})();
-
-
 
 // =====================
 // Grille Photo Works (page photo-works.html)
@@ -256,19 +244,6 @@ document.querySelectorAll('a[data-transition]').forEach(a => {
     card.addEventListener('pointerenter', start, { once: true });
   });
 })();
-
-
-// =====================
-// Accueil : les premières couvertures de Photo Works sont chargées d'avance
-// =====================
-window.addEventListener('load', async () => {
-  if (!document.querySelector('.tri-wrap')) return;
-  try {
-    const res = await fetch('data/projects.json', { cache: 'no-cache' });
-    const { projects = [] } = await res.json();
-    Photos.prefetch(projects.slice(0, 9).map(p => `${p.base}cover.jpg`));
-  } catch { /* simple confort : la page suivante chargera normalement */ }
-});
 
 
 /* =========================================================
