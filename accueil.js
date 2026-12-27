@@ -8,6 +8,7 @@
 (async () => {
   const page   = document.querySelector('.cf-page');
   const card   = document.querySelector('.cf-card');
+  const veil   = document.querySelector('.cf-veil');
   const front  = card.querySelector('.cf-front');
   const layout = card.querySelector('.cf-layout');
   const strip  = card.querySelector('.cf-strip');
@@ -15,7 +16,7 @@
   const closeBtn = card.querySelector('.cf-close');
   const calm   = matchMedia('(prefers-reduced-motion: reduce)');
   const phone  = matchMedia('(max-width: 720px), (pointer: coarse) and (max-height: 500px)');
-  const FLIP_MS = 700;                 // même durée que dans accueil.css
+  const ZOOM_MS = 500;                 // même durée que dans accueil.css
 
   /* ---------- Données ---------- */
   const lines = (text = '') => text.split('\n').map(l => l.trim());
@@ -25,7 +26,6 @@
     const [first, ...rest] = lines(p.meta);
     return {
       title: p.title || first || `Projet ${p.id}`,
-      sub: rest.find(l => l.startsWith('Shot in')) || '',
       text: rest.join('\n').trim(),
       cover: `${p.base}cover.jpg`,
       photos: (p.images || []).map(name => p.base + name)
@@ -35,7 +35,7 @@
   function filmItem(f) {
     const id = (String(f.videoId || f.url || '').match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/|^)([\w-]{11})(?![\w-])/) || [])[1];
     return {
-      title: f.title || '', sub: '', text: (f.credits || '').trim(),
+      title: f.title || '', text: (f.credits || '').trim(),
       cover: f.cover || f.poster || '',
       film: true, youtube: id, embed: !!id && !f.noEmbed
     };
@@ -74,14 +74,8 @@
     const mod = (i) => ((i % n) + n) % n;
     const offset = (i) => { const d = mod(i - pos); return d > n / 2 ? d - n : d; };
 
-    box.innerHTML = `
-      <div class="cf-bar">
-        <button class="cf-arrow cf-prev" aria-label="Précédent"></button>
-        <p class="cf-title" aria-live="polite"><span></span><small></small></p>
-        <button class="cf-arrow cf-next" aria-label="Suivant"></button>
-      </div>`;
-    const title = box.querySelector('.cf-title span');
-    const sub   = box.querySelector('.cf-title small');
+    box.innerHTML = '<p class="cf-title" aria-live="polite"></p>';
+    const title = box.firstElementChild;
 
     const squares = items.map((item, i) => {
       const b = document.createElement('button');
@@ -125,7 +119,6 @@
       if (c !== current) {
         current = c;
         title.textContent = items[c].title;
-        sub.textContent = items[c].sub;
       }
     }
 
@@ -140,9 +133,6 @@
     }
     const me = { by: (k) => go(Math.round(goal) + k) };
 
-    box.querySelector('.cf-prev').addEventListener('click', () => me.by(-1));
-    box.querySelector('.cf-next').addEventListener('click', () => me.by(1));
-
     const use = () => { active = me; };
     box.addEventListener('pointerenter', use);
     box.addEventListener('focusin', use);
@@ -151,7 +141,7 @@
     box.addEventListener('pointerdown', (e) => {
       use();
       moved = false;
-      if (e.button || !e.isPrimary || e.target.closest('.cf-arrow')) return;
+      if (e.button || !e.isPrimary) return;
       drag = { x: e.clientX, from: pos, lastX: e.clientX, lastT: e.timeStamp, speed: 0 };
     });
     window.addEventListener('pointermove', (e) => {
@@ -192,26 +182,53 @@
     return me;
   }
 
-  /* ---------- Retourner un carré ---------- */
+  /* ---------- Ouvrir un carré ----------
+     Son image grandit jusqu'à la place de la photo ; au retour, la photo
+     affichée rétrécit jusqu'au carré */
   let opened = null;                   // carré ouvert
+  let growing = 0;                     // agrandissement en cours (minuterie)
   let closing = false;
 
-  const place = (r) => ['left', 'top', 'width', 'height'].forEach(k => { card.style[k] = `${r[k]}px`; });
-  function fullRect() {
-    const W = innerWidth, H = innerHeight, narrow = W <= 720;
-    const width  = narrow ? W - 24 : Math.min(1120, W - 96);
-    const height = narrow ? H - 32 : Math.min(700, H - (H < 500 ? 24 : 96));
-    return { left: (W - width) / 2, top: (H - height) / 2, width, height };
+  const place = (r) => ['left', 'top', 'width', 'height'].forEach(k => { front.style[k] = `${r[k]}px`; });
+
+  // Les photos laissent au texte la place dont il a besoin
+  function fit() {
+    textBox.classList.toggle('is-long', textBox.scrollHeight > textBox.clientHeight + 1);
+    layout.style.setProperty('--cf-text-h', `${textBox.offsetHeight}px`);
   }
-  function sizeLayout(r) {
-    layout.style.width = `${r.width}px`;
-    layout.style.height = `${r.height}px`;
+
+  /* Photos du projet ouvert : celle du milieu, et le défilement vers une autre */
+  const photos = () => [...strip.querySelectorAll('.cf-photo')];
+  const middle = (el) => { const r = el.getBoundingClientRect(); return r.left + r.width / 2 - innerWidth / 2; };
+  function centered() {
+    const gaps = photos().map(el => Math.abs(middle(el)));
+    return gaps.indexOf(Math.min(...gaps));
+  }
+  function slideTo(i, smooth = true) {
+    const el = photos()[i];
+    if (el) strip.scrollBy({ left: middle(el), behavior: smooth && !calm.matches ? 'smooth' : 'instant' });
+  }
+  // Ce qui est affiché au milieu : la vidéo, ou l'image elle-même (sans son cadre)
+  const current = () => strip.querySelector('.cf-film') || photos()[centered()]?.firstElementChild;
+
+  // Marge de chaque côté, pour que la première et la dernière photo soient au milieu
+  function side(ratioOf) {
+    const el = document.createElement('span');
+    el.className = 'cf-side';
+    el.style.setProperty('--cf-ratio', ratioOf);
+    return el;
   }
 
   function filmView(item) {
     const view = document.createElement('div');
     view.className = 'cf-film';
-    if (item.cover || item.youtube) view.append(picture(item));
+    if (item.cover || item.youtube) {
+      const img = picture(item);
+      const setRatio = () => view.style.setProperty('--cf-ratio', (img.getAttribute('width') / img.getAttribute('height')) || (img.naturalWidth / img.naturalHeight) || 16 / 9);
+      setRatio();
+      if (!img.hasAttribute('width')) img.addEventListener('load', setRatio, { once: true });
+      view.append(img);
+    }
     if (item.youtube) {
       const play = document.createElement(item.embed ? 'button' : 'a');
       play.className = 'cf-play';
@@ -224,6 +241,7 @@
           player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
           player.allowFullscreen = true;
           player.referrerPolicy = 'strict-origin-when-cross-origin';
+          view.style.setProperty('--cf-ratio', 16 / 9);
           view.replaceChildren(player);
           closeBtn.focus();
         });
@@ -246,38 +264,58 @@
 
     if (item.film) strip.replaceChildren(filmView(item));
     else {
-      strip.replaceChildren(...item.photos.map((path, i) => {
+      const list = item.photos.map((path, i) => {
         const b = document.createElement(phone.matches ? 'div' : 'button');
         b.className = 'cf-photo';
         b.innerHTML = Photos.html(path, `${item.title} — photo ${i + 1}`);
-        const img = b.firstElementChild;
-        if (img.hasAttribute('width')) b.style.setProperty('--cf-ratio', img.getAttribute('width') / img.getAttribute('height'));
-        else img.addEventListener('load', () => b.style.setProperty('--cf-ratio', img.naturalWidth / img.naturalHeight), { once: true });
         // Sur téléphone la photo est déjà en grand : pas de plein écran en plus
         if (!phone.matches) {
           b.setAttribute('aria-label', `Agrandir la photo ${i + 1}`);
-          b.addEventListener('click', () => viewer.open(item, i));
+          b.addEventListener('click', () => { if (centered() === i) viewer.open(item, i); else slideTo(i); });
         }
         return b;
-      }));
+      });
+      const start = side(1.5), end = side(1.5);
+      strip.replaceChildren(start, ...list, end);
+      list.forEach((b, i) => {
+        const img = b.firstElementChild;
+        const setRatio = (ratio) => {
+          b.style.setProperty('--cf-ratio', ratio);
+          if (i === 0) start.style.setProperty('--cf-ratio', ratio);
+          if (i === list.length - 1) end.style.setProperty('--cf-ratio', ratio);
+        };
+        if (img.hasAttribute('width')) setRatio(img.getAttribute('width') / img.getAttribute('height'));
+        else img.addEventListener('load', () => setRatio(img.naturalWidth / img.naturalHeight), { once: true });
+      });
       Photos.prefetch(item.photos);
     }
 
-    place(square.getBoundingClientRect());
     card.style.display = 'block';
     strip.scrollLeft = 0;
-    square.style.visibility = 'hidden';
+    textBox.scrollTop = 0;
+    fit();
+    front.classList.remove('is-off');
+    place(square.getBoundingClientRect());
+    square.firstElementChild.style.visibility = 'hidden';
     page.inert = true;
-    const full = fullRect();
-    sizeLayout(full);
-    textBox.classList.toggle('is-long', textBox.scrollHeight > textBox.clientHeight + 1);
     Photos.watch(card);
     card.getBoundingClientRect();      // fixe le point de départ de l'animation
     document.body.classList.add('cf-open');
-    card.classList.add('is-turned');
-    place(full);
+    const target = current();
+    if (target) { place(target.getBoundingClientRect()); target.style.visibility = 'hidden'; }
+    growing = setTimeout(async () => {
+      // La vraie photo prend le relais dès qu'elle est nette
+      const img = target?.matches('img') ? target : target?.querySelector('img');
+      if (img && (!img.complete || img.src.startsWith('data:'))) {
+        await new Promise(done => { img.addEventListener('load', done, { once: true }); setTimeout(done, 1500); });
+      }
+      if (opened !== square || closing) return;
+      growing = 0;
+      if (target) target.style.visibility = '';
+      front.classList.add('is-off');
+    }, calm.matches ? 0 : ZOOM_MS);
     closeBtn.focus({ preventScroll: true });
-    history.pushState({ cf: true }, '');   // le bouton Retour referme le carré
+    history.pushState({ cf: true }, '');   // le bouton Retour referme le projet
   }
 
   function turnBack() {
@@ -285,36 +323,56 @@
     closing = true;
     const square = opened;
     viewer.hide();
-    card.classList.remove('is-held', 'is-turned');
-    card.style.transform = '';
+    if (growing) clearTimeout(growing);    // refermé en pleine ouverture : l'image repart d'où elle est
+    else {
+      const from = current();
+      if (from?.matches('img')) {          // la photo affichée se fond dans la couverture
+        const copy = from.cloneNode();
+        copy.removeAttribute('style');
+        front.prepend(copy);
+        front.lastElementChild.classList.add('is-arriving');
+      }
+      front.classList.add('is-held');
+      front.classList.remove('is-off');
+      if (from) { place(from.getBoundingClientRect()); from.style.visibility = 'hidden'; }
+      front.getBoundingClientRect();
+      front.classList.remove('is-held');
+    }
+    growing = 0;
+    veil.style.opacity = '';
     document.body.classList.remove('cf-open');
     place(square.getBoundingClientRect());
     setTimeout(() => {
       card.style.display = 'none';
+      layout.style.transform = '';
       strip.replaceChildren();         // arrête aussi la vidéo
-      square.style.visibility = '';
+      square.firstElementChild.style.visibility = '';
       page.inert = false;
       opened = null; closing = false;
       square.focus({ preventScroll: true });
-    }, calm.matches ? 0 : FLIP_MS + 10);
+    }, calm.matches ? 0 : ZOOM_MS + 10);
   }
   const closeCard = () => { if (opened && !closing) history.back(); };
   window.addEventListener('popstate', turnBack);
 
   closeBtn.addEventListener('click', closeCard);
-  document.querySelector('.cf-veil').addEventListener('click', closeCard);
   window.addEventListener('resize', () => {
     if (!opened || closing) return;
-    const full = fullRect();
-    sizeLayout(full);
-    place(full);
+    const i = centered();
+    fit();
+    if (growing && current()) place(current().getBoundingClientRect());
+    slideTo(i, false);
+  });
+  // À la souris, un clic dans le noir autour des photos referme aussi
+  strip.addEventListener('click', (e) => {
+    if (!phone.matches && e.target.matches('.cf-strip, .cf-side, .cf-film')) closeCard();
   });
 
   /* ---------- Téléphone : glisser vers le haut ou le bas pour refermer ----------
-     Le carré suit le doigt, puis se retourne pour revenir à sa place */
+     Les photos suivent le doigt, puis celle du milieu rétrécit jusqu'à son carré */
   let hold = null;
   card.addEventListener('pointerdown', (e) => {
-    if (!phone.matches || !e.isPrimary || !opened || closing) return;
+    if (!phone.matches || !e.isPrimary || !opened || growing || closing) return;
     if (e.target.closest('.cf-text.is-long')) return;
     hold = { x: e.clientX, y: e.clientY, dy: 0, lastY: e.clientY, lastT: e.timeStamp, speed: 0, moving: false };
   });
@@ -326,23 +384,24 @@
       if (Math.abs(hold.dy) < 8) return;
       if (Math.abs(dx) > Math.abs(hold.dy)) { hold = null; return; }   // geste horizontal
       hold.moving = true;
-      card.classList.add('is-held');
+      document.body.classList.add('cf-held');
     }
     const dt = e.timeStamp - hold.lastT;
     if (dt > 0) hold.speed = (e.clientY - hold.lastY) / dt;
     hold.lastY = e.clientY; hold.lastT = e.timeStamp;
-    const shrink = 1 - Math.min(Math.abs(hold.dy) / innerHeight, 1) * .25;
-    card.style.transform = `translateY(${hold.dy}px) scale(${shrink})`;
+    const away = Math.min(Math.abs(hold.dy) / innerHeight, 1);
+    layout.style.transform = `translateY(${hold.dy}px) scale(${1 - away * .4})`;
+    veil.style.opacity = 1 - away;
   });
   function release(e) {
     if (!hold || !e.isPrimary) return;
     const { moving, dy, speed } = hold;
     hold = null;
     if (!moving) return;
-    card.classList.remove('is-held');
+    document.body.classList.remove('cf-held');
     const flick = Math.abs(speed) > .4 && Math.sign(speed) === Math.sign(dy);
     if (e.type === 'pointerup' && (Math.abs(dy) > 90 || (flick && Math.abs(dy) > 24))) closeCard();
-    else card.style.transform = '';
+    else { layout.style.transform = ''; veil.style.opacity = ''; }
   }
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
@@ -407,6 +466,7 @@
       else if (e.key === 'Tab') keepFocus(e, viewer.box);
     } else if (opened) {
       if (e.key === 'Escape') closeCard();
+      else if (move) { e.preventDefault(); slideTo(centered() + move); }
       else if (e.key === 'Tab') keepFocus(e, card);
     } else if (move && active && location.hash !== '#contact-modal') {
       e.preventDefault();
