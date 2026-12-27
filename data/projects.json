@@ -1,6 +1,18 @@
 {
   "projects": [
     {
+      "id": "26",
+      "meta": "PRESS KIT FOR ZANDOLY\n\n\nShot in Berlin",
+      "base": "images/photos/p26/",
+      "images": ["20261227-224558-7.jpg","20261227-224558-8.jpg","20261227-224559-9.jpg","20261227-224559-10.jpg","20261227-224625-11.jpg"]
+    },
+    {
+      "id": "25",
+      "meta": "FORÊT DE MES ANCÊTRES\n\n\nShot in Fournols, Auvergne",
+      "base": "images/photos/p25/",
+      "images": ["20261227-224251-1.jpg","20261227-224251-2.jpg","20261227-224251-3.jpg"]
+    },
+    {
       "id": "24",
       "meta": "COHORT II\n\n\nIllegal Rave",
       "base": "images/photos/p24/",
@@ -19,12 +31,6 @@
       "base": "images/photos/p22/",
       "images": ["20261227-151832-1.jpg","20261227-151856-2.jpg","20261227-152159-3.jpg","20261227-152238-4.jpg"],
       "featured": true
-    },
-    {
-      "id": "01",
-      "meta": "Maely\n\n\nSunberg Records\nSet — FGO Barbara\nShot in Paris",
-      "base": "images/photos/p03/",
-      "images": ["001.jpg","002.jpg","003.jpg"]
     },
     {
       "id": "02",
@@ -64,22 +70,10 @@
       "images": ["001.jpg","002.jpg"]
     },
     {
-      "id": "08",
-      "meta": "Student Collection\n\n\nDA & styling — Julia Marchand\nModel — Harry Sasson\nAssistant — Extremfertig\nShot in Berlin",
-      "base": "images/photos/p08/",
-      "images": ["001.jpg","002.jpg","003.jpg"]
-    },
-    {
       "id": "09",
       "meta": "Axel\n\n\nSet — Studio Bleu\nShot in Paris",
       "base": "images/photos/p06/",
       "images": ["001.jpg"]
-    },
-    {
-      "id": "11",
-      "meta": "Girls in London\n\n\nDA — Alice Yang\nShot in London",
-      "base": "images/photos/p04/",
-      "images": ["001.jpg","002.jpg","003.jpg","004.jpg"]
     },
     {
       "id": "12",
@@ -103,7 +97,7 @@
       "id": "15",
       "meta": "Press kit for Aurian\n\n\nDA — Nairuakelen\nShot in Paris",
       "base": "images/photos/p09/",
-      "images": ["001.jpg","002.jpg"]
+      "images": ["20261227-224350-5.jpg","002.jpg","20261227-224349-4.jpg","20261227-224350-6.jpg"]
     },
     {
       "id": "16",
@@ -112,34 +106,10 @@
       "images": ["001.jpg","002.jpg","003.jpg","004.jpg"]
     },
     {
-      "id": "17",
-      "meta": "Neige\n\n\nShot in Pralognan",
-      "base": "images/photos/p17/",
-      "images": ["001.jpg","002.jpg","003.jpg"]
-    },
-    {
       "id": "18",
       "meta": "Album cover for Lancelot\n\n\nDA — Philémon",
       "base": "images/photos/p18/",
       "images": ["001.jpg","002.jpg"]
-    },
-    {
-      "id": "19",
-      "meta": "Jessy\n\n\nShot in Berlin on film",
-      "base": "images/photos/p19/",
-      "images": ["001.jpg"]
-    },
-    {
-      "id": "20",
-      "meta": "Volatile\n\n\nShot in Paris on film",
-      "base": "images/photos/p20/",
-      "images": ["001.jpg","002.jpg","003.jpg","004.jpg"]
-    },
-    {
-      "id": "21",
-      "meta": "Greta\n\n\nShot in Berlin on film ",
-      "base": "images/photos/p21/",
-      "images": ["001.jpg"]
     }
   ]
 }
