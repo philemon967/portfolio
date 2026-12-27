@@ -2,7 +2,7 @@
   "projects": [
     {
       "id": "26",
-      "meta": "PRESS KIT FOR ZANDOLY\n\n\nShot in Berlin",
+      "meta": "Press Kit for Zandoly\n\n\nShot in Berlin",
       "base": "images/photos/p26/",
       "images": ["20261227-224558-7.jpg","20261227-224558-8.jpg","20261227-224559-9.jpg","20261227-224559-10.jpg","20261227-224625-11.jpg"]
     },
@@ -14,14 +14,14 @@
     },
     {
       "id": "24",
-      "meta": "COHORT II\n\n\nIllegal Rave",
+      "meta": "Cohort II\n\n\nIllegal Rave",
       "base": "images/photos/p24/",
       "images": ["20261227-172945-1.jpg","20261227-173018-2.jpg","20261227-173101-3.jpg"],
       "featured": true
     },
     {
       "id": "23",
-      "meta": "REFORM\n\n\nREFORM SERIES\nSAINT-DENIS",
+      "meta": "(Re)Form\n\n\nShot in Saint-Denis",
       "base": "images/photos/p23/",
       "images": ["20261227-152802-5.jpg","20261227-152813-6.jpg","20261227-152842-7.jpg"]
     },
@@ -101,7 +101,7 @@
     },
     {
       "id": "18",
-      "meta": "Album cover for Lancelot\n\n\nDA — Philémon",
+      "meta": "Le Festivaux\n\n\nDA — Philémon",
       "base": "images/photos/p18/",
       "images": ["001.jpg","002.jpg"]
     }
