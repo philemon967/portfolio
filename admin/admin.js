@@ -129,7 +129,6 @@
     const coverSha = files.get(data.base + 'cover.jpg');
     return {
       key: data.id, data, title, text: rest.join('\n').replace(/^\n+/, ''),
-      featured: data.featured === true,
       photos,
       // la couverture est une copie d'une des photos : on la reconnaît à son empreinte
       cover: photos.find(ph => ph.sha && ph.sha === coverSha) || null,
@@ -146,7 +145,6 @@
       out.meta = p.title.trim() + (p.text.trim() ? '\n\n\n' + p.text.trim() : '');
     }
     out.images = p.photos.map(ph => ph.name);
-    if (p.featured) out.featured = true; else delete out.featured;
     return out;
   }
 
@@ -433,7 +431,7 @@
         el('h1', {}, 'Mes projets photo'),
         el('button', { type: 'button', className: 'btn primary', onclick: newProject }, 'Nouveau projet')),
       el('p', { className: 'muted' },
-        'Clique sur un projet pour le modifier. Pour changer l’ordre, fais glisser les projets ou choisis leur place dans leur fiche. L’étoile marque un projet du moment, environ cinq suffisent.'),
+        'Clique sur un projet pour le modifier. Pour changer l’ordre, fais glisser les projets ou choisis leur place dans leur fiche.'),
       el('ul', { className: 'grid' }, ...list.map((p, i) => {
         const title = p.title || 'Sans titre';
         const n = p.photos.length;
@@ -441,12 +439,7 @@
           el('button', { type: 'button', className: 'open', onclick: () => go(p.key) },
             thumb(coverSources(p), 'Pas de couverture'),
             el('span', { className: 'name' }, title),
-            el('span', { className: 'count' }, `${n} photo${n > 1 ? 's' : ''}`)),
-          el('button', {
-            type: 'button', className: 'star', title: 'Projet du moment',
-            'aria-label': `Projet du moment : ${title}`, 'aria-pressed': String(p.featured),
-            onclick: () => { p.featured = !p.featured; changed(); }
-          }, p.featured ? '★' : '☆')
+            el('span', { className: 'count' }, `${n} photo${n > 1 ? 's' : ''}`))
         ), list, i);
       }))
     ];
@@ -477,9 +470,6 @@
       el('label', { className: 'field' }, el('span', {}, 'Place dans la liste'),
         el('select', { onchange: e => move(list, list.indexOf(p), Number(e.target.value)) },
           ...list.map((_, i) => el('option', { value: String(i), selected: list[i] === p }, String(i + 1))))),
-      el('label', { className: 'check' },
-        el('input', { type: 'checkbox', checked: p.featured, onchange: e => { p.featured = e.target.checked; changed(false); } }),
-        'Projet du moment'),
 
       el('h2', {}, 'Photos'),
       el('ul', { className: 'grid photos' }, ...p.photos.map((ph, i) => sortable(
@@ -511,7 +501,7 @@
     for (let n = 2; taken(base); n++) base = `images/photos/p${id}-${n}/`;
     state.projects.unshift({
       key: id, isNew: true, data: { id, meta: '', base, images: [] },
-      title: '', text: '', featured: false, photos: [], cover: null, coverSha: undefined
+      title: '', text: '', photos: [], cover: null, coverSha: undefined
     });
     go(id);
   }
