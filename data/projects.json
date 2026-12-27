@@ -34,7 +34,7 @@
     },
     {
       "id": "02",
-      "meta": "Maxime in the woods\n\n\nDA — Maxime Hubert\nShot in Berlin on film",
+      "meta": "Maxime in the woods\n\n\nShot in Berlin on film",
       "base": "images/photos/p01/",
       "images": ["004.jpg","001.jpg","002.jpg","003.jpg","005.jpg"],
       "featured": true
@@ -47,7 +47,7 @@
     },
     {
       "id": "05",
-      "meta": "Montréal\n\n\nModels — Mathilde Duccini, Ethel Klop & Tyssian\n\nShot in Montréal on film ",
+      "meta": "Montréal\n\n\nShot in Montréal on film",
       "base": "images/photos/p15/",
       "images": ["004.jpg","002.jpg","003.jpg"]
     },
@@ -59,19 +59,19 @@
     },
     {
       "id": "14",
-      "meta": "Vanities\n\n\nEthel Klop, Logan Fleuchey & Sara Matarozzi\nAnd the precious help of Juliette Gleizes\nShot in Paris",
+      "meta": "Vanities\n\n\nShot in Paris",
       "base": "images/photos/p14/",
       "images": ["001.jpg","002.jpg","003.jpg"]
     },
     {
       "id": "13",
-      "meta": "Anthony\n\n\nDA — Anthony Nakhlé, Jonathan Apelbaum & Philémon\nLight assistant — Ambroisie Bonnard\nSet — Studio Apelbaum\nShot in Berlin ",
+      "meta": "Anthony\n\n\nShot at Studio Apelbaum in Berlin",
       "base": "images/photos/p13/",
       "images": ["002.jpg","003.jpg","001.jpg"]
     },
     {
       "id": "06",
-      "meta": "Aris & Jenna\n\n\nDA — Aris Pedrioli, Jenna\nLight assistant — Ambroisie Bonnard\nSet — Studio Apelbaum\nShot in Berlin on film",
+      "meta": "Aris & Jenna\n\n\nShot at Studio Apelbaum in Berlin on film",
       "base": "images/photos/p05/",
       "images": ["002.jpg","001.jpg","003.jpg"]
     }
