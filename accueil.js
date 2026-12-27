@@ -280,7 +280,10 @@
         }
         return b;
       });
-      const start = side(1.5), end = side(1.5);
+      // Photo récente, sans fiche : forme de la couverture en attendant la sienne
+      const cover = square.querySelector('img');
+      const guess = cover?.naturalWidth / cover?.naturalHeight || 1.5;
+      const start = side(guess), end = side(guess);
       strip.replaceChildren(start, ...list, end);
       list.forEach((b, i) => {
         const img = b.firstElementChild;
@@ -290,7 +293,16 @@
           if (i === list.length - 1) end.style.setProperty('--cf-ratio', ratio);
         };
         if (img.hasAttribute('width')) setRatio(img.getAttribute('width') / img.getAttribute('height'));
-        else img.addEventListener('load', () => setRatio(img.naturalWidth / img.naturalHeight), { once: true });
+        else {
+          setRatio(guess);
+          img.addEventListener('load', () => {
+            if (opened !== square || closing) return;
+            const seen = centered();
+            setRatio(img.naturalWidth / img.naturalHeight);
+            slideTo(seen, false);          // la photo regardée reste au milieu
+            if (growing) place(current().getBoundingClientRect());
+          }, { once: true });
+        }
       });
       Photos.prefetch(item.photos);
     }

@@ -11,7 +11,7 @@
   --cf-texte: #c8c8c8;
   --cf-texte-doux: #b3b3b3;
 }
-html, body.home{ background: #000; }
+html, body.home{ background: #000; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .home{ color: var(--cf-texte); font-family: var(--ui-font); line-height: 1.5; }
 .home.cf-open{ overflow: hidden; }
 .home button{ background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
@@ -89,8 +89,8 @@ html, body.home{ background: #000; }
 .cf-kind{
   position: absolute; left: 0; right: 0; top: 0;
   margin: 0; text-align: center;
-  font: 600 13px/20px var(--ui-font);
-  letter-spacing: .16em; text-indent: .16em;
+  font: 400 11px/20px var(--ui-font);               /* en capitales : 11 px paraît aussi grand que le titre en 13 px */
+  letter-spacing: .08em; text-indent: .08em;
   color: var(--cf-texte-doux);
   pointer-events: none;
 }
@@ -100,7 +100,7 @@ html, body.home{ background: #000; }
   position: absolute; left: 0; right: 0; top: calc(var(--cf-haut) + var(--cf-size) + 16px);
   z-index: 200;
   margin: 0; padding: 0 16px;
-  text-align: center; font-size: 13px; line-height: 20px;   /* même taille que FILM et PHOTO */
+  text-align: center; font-size: 13px; line-height: 20px;
   pointer-events: none;
 }
 
@@ -149,7 +149,7 @@ html, body.home{ background: #000; }
 /* Photo entière, la plus grande possible ; 82 % de large au maximum,
    pour toujours voir le début de la suivante */
 .cf-photo, .cf-side{ --cf-w: min(82cqw, 100cqh * var(--cf-ratio, 1.5)); flex: none; }
-.cf-photo{ width: var(--cf-w); height: 100%; display: grid; align-content: center; scroll-snap-align: center; }
+.cf-photo{ width: var(--cf-w); height: 100%; display: grid; align-content: center; scroll-snap-align: center; scroll-snap-stop: always; }
 .cf-photo img{ width: 100%; height: auto; max-width: none; background: none; }
 .cf-side{ width: calc((100cqw - var(--cf-w)) / 2 - var(--cf-gap)); }
 .home .cf-photo{ cursor: zoom-in; }
@@ -188,10 +188,10 @@ html, body.home{ background: #000; }
 .cf-grip{ display: none; }
 
 @media (max-width: 720px){
-  :root{ --cf-size: clamp(100px, min(41vw, (100svh - 220px) / 2), 340px); }
+  :root{ --cf-size: clamp(100px, min(41vw, (100svh - 240px) / 2), 340px); }
   html, body.home{ height: 100svh; overflow: hidden; overscroll-behavior: none; }
-  /* Films tout en haut, photos au milieu de la place restante */
-  .cf-page{ height: 100svh; min-height: 0; padding: max(20px, env(safe-area-inset-top)) 0 calc(34px + env(safe-area-inset-bottom)); }
+  /* Films en haut, photos au milieu de la place restante */
+  .cf-page{ height: 100svh; min-height: 0; padding: calc(40px + env(safe-area-inset-top)) 0 calc(34px + env(safe-area-inset-bottom)); }
   .cf-page main{ gap: 0; justify-content: flex-start; }
   #photos{ margin: auto 0; }
   .home-name, .home .contact-link{ bottom: max(10px, env(safe-area-inset-bottom)); }
