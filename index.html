@@ -21,7 +21,11 @@
   </style>
 
   <!-- Préchargement fonds -->
+  <!-- Données demandées tout de suite, avant les scripts et les polices -->
+  <script>window.siteData = { photos: fetch('data/photos.json', { cache: 'no-cache' }) };</script>
   <script src="photos.js"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Genos:wght@300;400;600&amp;family=Tilt+Prism&amp;family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
   <link rel="preload" as="image" href="images/web/textures/home-landscape.jpg-480.webp" media="(min-width:721px)">
   <link rel="preload" as="image" href="images/web/textures/home-portrait.jpg-480.webp" media="(max-width:720px)">
 
@@ -32,7 +36,6 @@
   <meta name="description" content="Portfolio de Philémon Croc — audiovisual & photographic works." />
 
   <!-- Polices (Work Sans globale, Genos pour labels/contact si tu veux) -->
-  <link href="https://fonts.googleapis.com/css2?family=Genos:wght@300;400;600&family=Tilt+Prism&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 

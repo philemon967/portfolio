@@ -20,7 +20,11 @@
   <style>
   html,body{background:#0d0d0d;color:#fff}
   </style>
+  <!-- Données demandées tout de suite, avant les scripts et les polices -->
+  <script>window.siteData = { photos: fetch('data/photos.json', { cache: 'no-cache' }), projects: fetch('data/projects.json', { cache: 'no-cache' }) };</script>
   <script src="photos.js"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tilt+Prism&amp;family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
   <link rel="preload" as="image" href="images/web/textures/home-landscape.jpg-480.webp" media="(min-width:721px)">
   <link rel="preload" as="image" href="images/web/textures/home-portrait.jpg-480.webp" media="(max-width:720px)">
   <meta name="theme-color" content="#0d0d0d">

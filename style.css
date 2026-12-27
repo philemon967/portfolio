@@ -1,7 +1,7 @@
 /* =========================================================
    FONTS & RESET
 ========================================================= */
-@import url('https://fonts.googleapis.com/css2?family=Tilt+Prism&family=Work+Sans:wght@300;400;500;600;700&display=swap');
+/* Polices Google : chargées dans le <head> des pages, sans bloquer l'affichage */
 
 
 /* OS-NATIVE BASE */

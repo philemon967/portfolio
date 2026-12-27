@@ -50,7 +50,7 @@ document.querySelectorAll('a[data-transition]').forEach(a => {
   // Charger le catalogue
   let data;
   try {
-    const res = await fetch('data/projects.json', { cache: 'no-store' });
+    const res = await (window.siteData?.projects || fetch('data/projects.json', { cache: 'no-cache' }));
     data = await res.json();
   } catch (e) {
     if (titleEl) titleEl.textContent = 'Erreur de chargement';
@@ -83,6 +83,9 @@ document.querySelectorAll('a[data-transition]').forEach(a => {
     </figure>
   `).join('');
   Photos.watch(gallery);
+  // Projets voisins : première photo chargée d'avance
+  [idx + 1, idx - 1 + list.length].map(i => list[i % list.length])
+    .forEach(n => n.images?.length && Photos.prefetch([n.base + n.images[0]]));
 
   // Prev / Next (bouclés)
   const prevId = list[(idx - 1 + list.length) % list.length].id;
@@ -225,7 +228,7 @@ document.querySelectorAll('a[data-transition]').forEach(a => {
 
   let data;
   try {
-    const res = await fetch('data/projects.json', { cache: 'no-store' });
+    const res = await (window.siteData?.projects || fetch('data/projects.json', { cache: 'no-cache' }));
     data = await res.json();
   } catch (e) {
     console.error('[projects.json] load error (grid):', e);
@@ -246,7 +249,26 @@ document.querySelectorAll('a[data-transition]').forEach(a => {
     `;
   }).join('');
   Photos.watch(grid);
+
+  // Dès qu'on vise un projet, ses photos commencent à charger
+  grid.querySelectorAll('.pw-card').forEach((card, i) => {
+    const start = () => Photos.prefetch((list[i].images || []).map(name => list[i].base + name));
+    card.addEventListener('pointerenter', start, { once: true });
+  });
 })();
+
+
+// =====================
+// Accueil : les premières couvertures de Photo Works sont chargées d'avance
+// =====================
+window.addEventListener('load', async () => {
+  if (!document.querySelector('.tri-wrap')) return;
+  try {
+    const res = await fetch('data/projects.json', { cache: 'no-cache' });
+    const { projects = [] } = await res.json();
+    Photos.prefetch(projects.slice(0, 9).map(p => `${p.base}cover.jpg`));
+  } catch { /* simple confort : la page suivante chargera normalement */ }
+});
 
 
 /* =========================================================
