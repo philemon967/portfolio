@@ -69,12 +69,6 @@
       "images": ["001.jpg"]
     },
     {
-      "id": "10",
-      "meta": "Ethel\n\n\nShot in Asnières",
-      "base": "images/photos/p10/",
-      "images": ["001.jpg","002.jpg"]
-    },
-    {
       "id": "11",
       "meta": "Girls in London\n\n\nDA — Alice Yang\nShot in London",
       "base": "images/photos/p04/",
