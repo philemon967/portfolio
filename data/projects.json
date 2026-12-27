@@ -1,6 +1,13 @@
 {
   "projects": [
     {
+      "id": "24",
+      "meta": "COHORT II\n\n\nIllegal Rave",
+      "base": "images/photos/p24/",
+      "images": ["20261227-172945-1.jpg","20261227-173018-2.jpg","20261227-173101-3.jpg"],
+      "featured": true
+    },
+    {
       "id": "23",
       "meta": "REFORM\n\n\nREFORM SERIES\nSAINT-DENIS",
       "base": "images/photos/p23/",
